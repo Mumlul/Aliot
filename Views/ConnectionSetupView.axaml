@@ -1,0 +1,90 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Aliot.ViewModels"
+        x:Class="Aliot.Views.ConnectionSetupView"
+        x:DataType="vm:ConnectionSetupViewModel"
+        xmlns:cc="using:Aliot.CustomControls"
+        Title="Настройка анализа"
+        Width="440"
+        SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen">
+    <StackPanel Margin="24" Spacing="10">
+        
+        <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+            <TextBlock Text="Тип состава"/>
+
+            <ComboBox
+                ItemsSource="{Binding CompoundTypes}"
+                SelectedItem="{Binding FirstSelectedCompoundType, Mode=TwoWay}"
+                HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Name}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+        </StackPanel>
+       
+
+        <cc:CustomTextBox
+            Label="Номер состава"
+            Text="{Binding FirstCompoundNumber, Mode=TwoWay}"
+            LabelPosition="Left"/>
+        
+        <TextBlock Text="Адреса серверов"
+                   FontSize="20"
+                   FontWeight="Bold"
+                   Margin="0,0,0,6"/>
+
+        <TextBlock Text="IP головного сервера"/>
+        <TextBox Text="{Binding FirstServerIp, Mode=TwoWay}"
+                 Watermark="Например, 192.168.1.1"/>
+
+        <TextBlock Text="IP хвостового сервера"/>
+        <TextBox Text="{Binding FirstPartnerIp, Mode=TwoWay}"
+                 Watermark="Сформируется автоматически"/>
+
+        <CheckBox Content="Сцепка из двух серверов"
+                  IsChecked="{Binding IsCoupling, Mode=TwoWay}"
+                  Margin="0,6,0,0"/>
+
+        <StackPanel Spacing="10" IsVisible="{Binding IsCoupling}">
+            
+            <TextBlock Text="Тип второго состава"/>
+
+            <ComboBox
+                ItemsSource="{Binding CompoundTypes}"
+                SelectedItem="{Binding SecondSelectedCompoundType, Mode=TwoWay}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Name}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+            <cc:CustomTextBox
+                Label="Номер второго состава"
+                Text="{Binding SecondCompoundNumber, Mode=TwoWay}"
+                LabelPosition="Left"/>
+            
+            <TextBlock Text="IP головного сервера"/>
+            <TextBox Text="{Binding SecondServerIp, Mode=TwoWay}"
+                     Watermark="Например, 192.168.2.1"/>
+
+            <TextBlock Text="IP хвостового сервера"/>
+            <TextBox Text="{Binding SecondPartnerIp, Mode=TwoWay}"
+                     Watermark="Сформируется автоматически"/>
+        </StackPanel>
+        
+        <Button Content="Начать анализ"
+                Command="{Binding StartAnalysisCommand}"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                Margin="0,8,0,0"/>
+        
+        <TextBlock
+            Text="{Binding ErrorMessage}"
+            TextWrapping="Wrap"/>
+    </StackPanel>
+</Window>

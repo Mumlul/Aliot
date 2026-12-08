@@ -1,0 +1,71 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:m="clr-namespace:Aliot.Models"
+             xmlns:customControls="clr-namespace:Aliot.CustomControls"
+             xmlns:vm="clr-namespace:Aliot.ViewModels.Pages"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Aliot.Views.Pages.KpuPageView"
+             x:DataType="vm:KpuViewModel">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="20" Spacing="12">
+            <ItemsControl ItemsSource="{Binding CompoundViewModels}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Vertical"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:CompoundViewModel">
+                        <StackPanel Spacing="12" Margin="0,0,0,16">
+
+                            <Border
+                                CornerRadius="5"
+                                Padding="16,12">
+
+                                <StackPanel Spacing="6">
+                                    
+                                    <TextBlock
+                                        Text="{Binding TypeDescription}"
+                                        FontSize="20"
+                                        FontWeight="Bold"/>
+
+
+                                    <customControls:CustomTextBlockPair
+                                        FirstText="Номер состава:"
+                                        SecondText="{Binding TrainNumber}"/>
+                                    
+                                    <ItemsControl ItemsSource="{Binding Kpus}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <UniformGrid Columns="3"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:DeviceViewModel">
+                                                <Border BorderBrush="Gray" CornerRadius="5" BorderThickness="2">
+                                                    <StackPanel Spacing="8">
+                                                       <TextBlock Text="{Binding Kpu.Ip}"/>
+                                                       <Button
+                                                           Content="Проверить звук"
+                                                           Command="{ReflectionBinding Path=$parent[UserControl].DataContext.SendSoundOnKpuCommand}"
+                                                           CommandParameter="{Binding}"/>
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    
+                                </StackPanel>
+                            </Border>
+                            
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,338 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Aliot.ViewModels.Pages"
+             xmlns:m="using:Aliot.Models"
+             xmlns:customControls="clr-namespace:Aliot.CustomControls"
+             x:Class="Aliot.Views.Pages.VideoRecordingPageView"
+             x:DataType="vm:VideoRecordingViewModel">
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="20" Spacing="12">
+
+            <TextBlock Text="Запись видео"
+                       FontSize="24"
+                       FontWeight="Bold"/>
+            
+
+            <ItemsControl ItemsSource="{Binding Compounds}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="m:CompoundEntry">
+
+                        <StackPanel Spacing="10" Margin="0,0,0,16">
+                            
+                            <Border Background="#252525"
+                                    CornerRadius="5"
+                                    Padding="16,12">
+
+                                <StackPanel Spacing="6">
+
+                                    <TextBlock Text="{Binding TypeDescription}"
+                                               FontSize="20"
+                                               FontWeight="Bold"/>
+
+                                    <TextBlock Text="{Binding TrainNumber, StringFormat='Номер состава: {0}'}"/>
+
+                                    <TextBlock Text="{Binding VideoRecordingDescription}"
+                                               FontSize="18"
+                                               FontWeight="SemiBold"/>
+
+                                </StackPanel>
+                            </Border>
+
+                            <StackPanel Spacing="8"
+                                        IsVisible="{Binding IsRecordingOnServer}">
+
+                                <ItemsControl ItemsSource="{Binding Servers}">
+                                    
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <UniformGrid Rows="1"/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="m:ServerEntry">
+
+                                            <Border BorderBrush="Gray"
+                                                    BorderThickness="1"
+                                                    CornerRadius="5"
+                                                    Padding="12"
+                                                    Margin="0,0,0,8">
+
+                                                <StackPanel Spacing="8">
+
+                                                    <TextBlock Text="{Binding RecordingServerName}"
+                                                               FontWeight="Bold"/>
+
+                                                    <TextBlock Text="{Binding Ip, StringFormat='IP: {0}'}"/>
+
+                                                    <Separator/>
+
+                                                    <TextBlock Text="VideoApplication"
+                                                               FontWeight="SemiBold"/>
+
+                                                    <TextBlock Text="{Binding VideoServiceStatus}"
+                                                               TextWrapping="Wrap"/>
+
+
+                                                    <Separator/>
+
+                                                    <customControls:CustomTextBlockPair
+                                                        FirstText="Папка записи:"
+                                                        SecondText="{Binding VideoDiskPath}"/>
+
+                                                    <TextBlock Text="{Binding VideoFolderStatus}"
+                                                               TextWrapping="Wrap"/>
+
+                                                    <TextBlock Text="Камеры"
+                                                               FontWeight="SemiBold"/>
+
+                                                    <ComboBox ItemsSource="{Binding Cameras}"
+                                                              SelectedItem="{Binding SelectedCamera, Mode=TwoWay}"
+                                                              HorizontalAlignment="Stretch"
+                                                              PlaceholderText="Выберите камеру">
+
+                                                        <ComboBox.ItemTemplate>
+                                                            <DataTemplate x:DataType="m:CameraVideoInfo">
+
+                                                                <TextBlock Text="{Binding DisplayName}"/>
+
+                                                            </DataTemplate>
+                                                        </ComboBox.ItemTemplate>
+
+                                                    </ComboBox>
+
+                                                    <ContentControl Content="{Binding SelectedCamera}">
+
+                                                        <ContentControl.ContentTemplate>
+
+                                                            <DataTemplate x:DataType="m:CameraVideoInfo">
+
+                                                                <StackPanel Spacing="8">
+
+                                                                    <Separator/>
+
+                                                                    <TextBlock Text="{Binding Path}"
+                                                                               TextWrapping="Wrap"
+                                                                               FontWeight="SemiBold"/>
+
+                                                                    <customControls:CustomTextBlockPair
+                                                                        FirstText="Файлов:"
+                                                                        SecondText="{Binding FilesCount}"/>
+
+                                                                    <customControls:CustomTextBlockPair
+                                                                        FirstText="Размер файлов:"
+                                                                        SecondText="{Binding SizeDescription}"/>
+
+                                                                    <customControls:CustomTextBlockPair
+                                                                        FirstText="Видео:"
+                                                                        SecondText="{Binding VideoCount}"/>
+
+                                                                    <customControls:CustomTextBlockPair
+                                                                        FirstText="Длительность (расч.):"
+                                                                        SecondText="{Binding DurationDescription}"/>
+
+                                                                    <customControls:CustomTextBlockPair
+                                                                        FirstText="Самый старый файл:"
+                                                                        SecondText="{Binding OldestFileDescription}"/>
+
+                                                                    <customControls:CustomTextBlockPair
+                                                                        FirstText="Самый новый файл:"
+                                                                        SecondText="{Binding NewestFileDescription}"/>
+
+                                                                    <Border Background="#267D32"
+                                                                            Padding="8"
+                                                                            CornerRadius="4"
+                                                                            IsVisible="{Binding IsRecording}">
+
+                                                                        <TextBlock
+                                                                            Text="{Binding RecordingDescription}"
+                                                                            Foreground="White"
+                                                                            TextWrapping="Wrap"/>
+
+                                                                    </Border>
+
+                                                                    <Border Background="#9C3030"
+                                                                            Padding="8"
+                                                                            CornerRadius="4"
+                                                                            IsVisible="{Binding !IsRecording}">
+
+                                                                        <TextBlock
+                                                                            Text="{Binding RecordingDescription}"
+                                                                            Foreground="White"
+                                                                            TextWrapping="Wrap"/>
+
+                                                                    </Border>
+
+                                                                </StackPanel>
+
+                                                            </DataTemplate>
+
+                                                        </ContentControl.ContentTemplate>
+
+                                                    </ContentControl>
+
+                                                </StackPanel>
+                                            </Border>
+
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                            </StackPanel>
+
+                            <StackPanel Spacing="8"
+                                        IsVisible="{Binding IsRecordingOnTsn}">
+
+                                <TextBlock Text="Tsn"/>
+                                
+                                
+                                <ItemsControl ItemsSource="{Binding Tsns}">
+                                    
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <UniformGrid Columns="3"/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="m:TsnEntry">
+                                            
+                                            <Border BorderBrush="Gray"
+                                                    BorderThickness="1"
+                                                    CornerRadius="5"
+                                                    Padding="12"
+                                                    Margin="4">
+
+                                                <StackPanel Spacing="8">
+
+                                                    <customControls:CustomTextBlockPair
+                                                        FirstText="IP:"
+                                                        SecondText="{Binding Ip}"/>
+
+                                                    <customControls:CustomTextBlockPair
+                                                        FirstText="Номер вагона:"
+                                                        SecondText="{Binding WagonNumber, TargetNullValue='Не определён'}"/>
+
+                                                    <customControls:CustomTextBlockPair
+                                                        FirstText="VideoService:"
+                                                        SecondText="{Binding VideoServiceStatus}"/>
+
+                                                    <Separator/>
+
+                                                    <customControls:CustomTextBlockPair
+                                                        FirstText="Диск записи:"
+                                                        SecondText="{Binding VideoDiskPath}"/>
+
+                                                    <TextBlock Text="{Binding VideoFolderStatus}"
+                                                               TextWrapping="Wrap"/>
+
+                                                    <TextBlock Text="Камеры"
+                                                               FontWeight="SemiBold"/>
+
+                                                    <ComboBox ItemsSource="{Binding Cameras}"
+                                                              SelectedItem="{Binding SelectedCamera, Mode=TwoWay}"
+                                                              HorizontalAlignment="Stretch"
+                                                              PlaceholderText="Выберите камеру">
+
+                                                        <ComboBox.ItemTemplate>
+                                                            <DataTemplate x:DataType="m:CameraVideoInfo">
+
+                                                                <TextBlock Text="{Binding Name}"/>
+
+                                                            </DataTemplate>
+                                                        </ComboBox.ItemTemplate>
+
+                                                    </ComboBox>
+
+                                                    <ContentControl Content="{Binding SelectedCamera}">
+
+                                                        <ContentControl.ContentTemplate>
+
+                                                            <DataTemplate x:DataType="m:CameraVideoInfo">
+
+                                                                <StackPanel Spacing="8">
+
+                                                                    <Separator/>
+
+                                                                    <TextBlock Text="{Binding Path}"
+                                                                               TextWrapping="Wrap"
+                                                                               FontWeight="SemiBold"/>
+
+                                                                    <customControls:CustomTextBlockPair
+                                                                        FirstText="Файлов:"
+                                                                        SecondText="{Binding FilesCount}"/>
+
+                                                                    <customControls:CustomTextBlockPair
+                                                                        FirstText="Размер файлов:"
+                                                                        SecondText="{Binding SizeDescription}"/>
+
+                                                                    <customControls:CustomTextBlockPair
+                                                                        FirstText="Видео:"
+                                                                        SecondText="{Binding VideoCount}"/>
+
+                                                                    <customControls:CustomTextBlockPair
+                                                                        FirstText="Длительность (расч.):"
+                                                                        SecondText="{Binding DurationDescription}"/>
+
+                                                                    <customControls:CustomTextBlockPair
+                                                                        FirstText="Самый старый файл:"
+                                                                        SecondText="{Binding OldestFileDescription}"/>
+
+                                                                    <customControls:CustomTextBlockPair
+                                                                        FirstText="Самый новый файл:"
+                                                                        SecondText="{Binding NewestFileDescription}"/>
+
+                                                                    <Border Background="#267D32"
+                                                                            Padding="8"
+                                                                            CornerRadius="4"
+                                                                            IsVisible="{Binding IsRecording}">
+
+                                                                        <TextBlock
+                                                                            Text="{Binding RecordingDescription}"
+                                                                            Foreground="White"
+                                                                            TextWrapping="Wrap"/>
+
+                                                                    </Border>
+
+                                                                    <Border Background="#9C3030"
+                                                                            Padding="8"
+                                                                            CornerRadius="4"
+                                                                            IsVisible="{Binding !IsRecording}">
+
+                                                                        <TextBlock
+                                                                            Text="{Binding RecordingDescription}"
+                                                                            Foreground="White"
+                                                                            TextWrapping="Wrap"/>
+
+                                                                    </Border>
+
+                                                                </StackPanel>
+
+                                                            </DataTemplate>
+
+                                                        </ContentControl.ContentTemplate>
+
+                                                    </ContentControl>
+
+                                                </StackPanel>
+
+                                            </Border>
+
+
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                            </StackPanel>
+
+                        </StackPanel>
+
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

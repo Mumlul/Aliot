@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:m="using:Aliot.Models"
+             xmlns:vm="using:Aliot.ViewModels.Pages"
+             xmlns:cc="using:Aliot.CustomControls"
+             x:Class="Aliot.Views.Pages.MonitorPageView"
+             x:DataType="vm:MonitorsViewModel">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="20" Spacing="12">
+            <TextBlock Text="Мониторы" FontSize="24" FontWeight="Bold"/>
+            <ItemsControl ItemsSource="{Binding Monitors}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="m:MonitorEntry">
+                        <Expander Header="{Binding Name}" IsExpanded="True" Margin="0,4">
+                            <StackPanel Margin="12" Spacing="8">
+                                <cc:CustomTextBlockPair FirstText="IP адрес:"
+                                                        SecondText="{Binding Ip}"/>
+                                <cc:CustomTextBlockPair FirstText="MAC адрес:"
+                                                        SecondText="{Binding Mac}"/>
+                                <cc:CustomTextBlockPair FirstText="Номер:"
+                                                        SecondText="{Binding Number}"/>
+                            </StackPanel>
+                        </Expander>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

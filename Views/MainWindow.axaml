@@ -1,0 +1,192 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Aliot.ViewModels"
+        xmlns:m="using:Aliot.Models"
+        xmlns:converters="clr-namespace:Aliot.Converters"
+        xmlns:pages1="clr-namespace:Aliot.Views.Pages"
+        x:Class="Aliot.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="Aliot"
+        Width="1200"
+        Height="760"
+        Background="{DynamicResource ThemeBackgroundBrush}">
+
+    <Window.Resources>
+        <converters:PercentConverter x:Key="PercentConverter"/>
+    </Window.Resources>
+
+    <SplitView DisplayMode="Inline"
+               IsPaneOpen="True"
+               OpenPaneLength="{Binding $parent[Window].Bounds.Width,
+                   Converter={StaticResource PercentConverter}, ConverterParameter=0.24}">
+        <SplitView.Pane>
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Bottom"
+                            Margin="10"
+                            Spacing="8">
+                    
+                    <Button Command="{Binding OpenAddDeviceCommand}"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center">
+                        <TextBlock Text="Добавить устрйоство вручную"
+                                   TextWrapping="Wrap"
+                                   TextAlignment="Center"/>
+                    </Button>
+                    
+                    <Button Command="{Binding RefreshCurrentAnalysisCommand}"
+                            HorizontalContentAlignment="Center" 
+                            HorizontalAlignment="Stretch">
+                        <TextBlock Text="Обновить текущий анализ"
+                                   TextWrapping="Wrap"
+                                   TextAlignment="Center"/>
+                    </Button>
+                    <Button Click="OnNewAnalysisClick"
+                            HorizontalContentAlignment="Center"
+                            HorizontalAlignment="Stretch">
+                        <TextBlock Text="Начать новый анализ"
+                                   TextWrapping="Wrap"
+                                   TextAlignment="Center"/>
+                    </Button>
+                    <Button HorizontalContentAlignment="Center"
+                            HorizontalAlignment="Stretch">
+                        <TextBlock Text="Показать логи"
+                                   TextWrapping="Wrap"
+                                   TextAlignment="Center"/>
+                    </Button>
+                </StackPanel>
+
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="10" Spacing="8">
+                        
+                        <!--<TextBlock Text="Устройства"
+                                   FontSize="20"
+                                   FontWeight="Bold"
+                                   Margin="0,0,0,8"/>-->
+
+                        <ToggleButton Content="Серверы"
+                                      IsChecked="{Binding IsServerPage, Mode=OneWay}"
+                                      Command="{Binding SelectPageCommand}"
+                                      CommandParameter="{x:Static vm:PageType.Servers}"
+                                      HorizontalAlignment="Stretch"
+                                      HorizontalContentAlignment="Left"/>
+
+                        <ToggleButton Content="ТСН"
+                                      IsChecked="{Binding IsTsnPage, Mode=OneWay}"
+                                      Command="{Binding SelectPageCommand}"
+                                      CommandParameter="{x:Static vm:PageType.Tsn}"
+                                      HorizontalAlignment="Stretch"
+                                      HorizontalContentAlignment="Left"/>
+
+                        <ToggleButton Content="Мониторы"
+                                      IsChecked="{Binding IsMonitorPage, Mode=OneWay}"
+                                      Command="{Binding SelectPageCommand}"
+                                      CommandParameter="{x:Static vm:PageType.Monitors}"
+                                      HorizontalAlignment="Stretch"
+                                      HorizontalContentAlignment="Left"/>
+
+                        <ToggleButton Content="КПУ"
+                                      IsChecked="{Binding IsKpuPage, Mode=OneWay}"
+                                      Command="{Binding SelectPageCommand}"
+                                      CommandParameter="{x:Static vm:PageType.Kpu}"
+                                      HorizontalAlignment="Stretch"
+                                      HorizontalContentAlignment="Left"/>
+                        
+                        <ToggleButton Content="Запись видео"
+                                      IsChecked="{Binding IsVideoRecordingPage, Mode=OneWay}"
+                                      Command="{Binding SelectPageCommand}"
+                                      CommandParameter="{x:Static vm:PageType.VideoRecording}"
+                                      HorizontalAlignment="Stretch"
+                                      HorizontalContentAlignment="Left"/>
+
+                        
+
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </SplitView.Pane>
+
+        <Grid Background="{DynamicResource ThemeBackgroundBrush}">
+            
+        <!-- Окно добавления устройства -->
+        <Border
+            Background="{DynamicResource ThemeBackgroundBrush}"
+            IsVisible="{Binding IsAddDeviceDialogOpen}"
+            ZIndex="100">
+
+            <Border
+                Width="400"
+                Padding="20"
+                Background="LightGray"
+                BorderBrush="Gray"
+                BorderThickness="1"
+                CornerRadius="8"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+
+                <StackPanel Spacing="12">
+
+                    <TextBlock
+                        Text="Добавление устройства"
+                        FontSize="20"
+                        FontWeight="Bold"
+                        HorizontalAlignment="Center"/>
+
+                    <TextBlock Text="Выберите состав"/>
+
+                    <ComboBox
+                        ItemsSource="{Binding Compounds}"
+                        SelectedItem="{Binding SelectedCompound}"
+                        HorizontalAlignment="Stretch">
+
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding TrainNumber}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+
+                    </ComboBox>
+
+                    <TextBlock Text="Тип устройства"/>
+
+                    <ComboBox
+                        ItemsSource="{Binding DeviceTypes}"
+                        SelectedItem="{Binding NewDeviceType}"
+                        HorizontalAlignment="Stretch"/>
+
+                    <TextBlock Text="IP-адрес"/>
+
+                    <TextBox
+                        Watermark="Например, 10.0.1.10"
+                        Text="{Binding NewDeviceIp}"/>
+
+                    <Grid ColumnDefinitions="*,*">
+
+                        <Button
+                            Grid.Column="0"
+                            Content="Добавить"
+                            Command="{Binding AddDeviceCommand}"/>
+
+                        <Button
+                            Grid.Column="1"
+                            Content="Отмена"
+                            Command="{Binding CloseAddDeviceCommand}"/>
+
+                    </Grid>
+
+                </StackPanel>
+
+            </Border>
+        </Border>
+
+            
+            <!--<pages1:ServerPageView DataContext="{Binding ServersPage}"
+                                  IsVisible="{Binding IsServerPage}"/>
+            <pages1:TsnPageView DataContext="{Binding TsnPage}"
+                               IsVisible="{Binding IsTsnPage}"/>
+            <pages1:MonitorPageView DataContext="{Binding MonitorsPage}"
+                                   IsVisible="{Binding IsMonitorPage}"/>-->
+            
+            <ContentControl Content="{Binding CurrentPage}"/>
+        </Grid>
+    </SplitView>
+</Window>

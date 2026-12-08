@@ -1,0 +1,163 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:m="using:Aliot.Models"
+             xmlns:vm="using:Aliot.ViewModels.Pages"
+             xmlns:cc="using:Aliot.CustomControls"
+             xmlns:ssh="clr-namespace:Aliot.Services.Ssh"
+             x:Class="Aliot.Views.Pages.TsnPageView"
+             x:DataType="vm:TsnViewModel">
+   <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="20" Spacing="12">
+           
+            <ItemsControl ItemsSource="{Binding CompoundViewModels}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Vertical"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:CompoundViewModel">
+                        <StackPanel Spacing="12" Margin="0,0,0,16">
+
+                            <Border
+                                Background="#252525"
+                                CornerRadius="5"
+                                Padding="16,12">
+
+                                <StackPanel Spacing="6">
+                                    
+                                    <TextBlock
+                                        Text="{Binding TypeDescription}"
+                                        FontSize="20"
+                                        FontWeight="Bold"/>
+
+
+                                    <cc:CustomTextBlockPair
+                                        FirstText="Номер состава:"
+                                        SecondText="{Binding TrainNumber}"/>
+                                    
+                                    <ItemsControl ItemsSource="{Binding Tsns}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <UniformGrid Columns="3"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:DeviceViewModel">
+                                                <Border BorderBrush="Gray" CornerRadius="5" BorderThickness="2">
+                                                    <StackPanel Spacing="8">
+                                                        <cc:CustomTextBlockPair
+                                                            FirstText="Адресс:"
+                                                            SecondText="{Binding Device.Ip}"/>
+                                                    
+                                                        <cc:CustomTextBlockPair
+                                                            FirstText="Version"
+                                                            SecondText="{Binding Device.Version}"/>
+                                                        
+                                                        <Expander Header="Конфигурация" HorizontalAlignment="Stretch" IsExpanded="False">
+                                                            <DataGrid
+                                                                ItemsSource="{Binding Tsn.Parameters}"
+                                                                AutoGenerateColumns="False"
+                                                                IsReadOnly="True"
+                                                                GridLinesVisibility="All"
+                                                                HeadersVisibility="All"
+                                                                MaxHeight="400">
+
+                                                                <DataGrid.Columns>
+
+                                                                    <DataGridTextColumn
+                                                                        Header="Параметр"
+                                                                        Binding="{Binding Key}"
+                                                                        Width="*"/>
+
+                                                                    <DataGridTextColumn
+                                                                        Header="Значение"
+                                                                        Binding="{Binding Value}"
+                                                                        Width="*"/>
+
+                                                                </DataGrid.Columns>
+
+                                                            </DataGrid>
+                                                        </Expander>
+                                                        
+                                                        <Expander
+                                                            Header="Диски и SMART"
+                                                            HorizontalAlignment="Stretch"
+                                                            IsExpanded="True">
+
+                                                            <ItemsControl ItemsSource="{Binding DiskViewModels}">
+                                                                <ItemsControl.ItemTemplate>
+                                                                    <DataTemplate x:DataType="vm:DiskViewModel">
+
+                                                                        <StackPanel Spacing="8" Margin="0,8">
+
+                                                                            <TextBlock
+                                                                                Text="{Binding Disk.Name}"
+                                                                                FontSize="16"
+                                                                                FontWeight="Bold"/>
+
+                                                                            <cc:CustomTextBlockPair
+                                                                                FirstText="Свободно (ГБ):"
+                                                                                SecondText="{Binding Disk.FreeGb}"/>
+
+                                                                            <cc:CustomTextBlockPair
+                                                                                FirstText="Всего (ГБ):"
+                                                                                SecondText="{Binding Disk.TotalGb}"/>
+
+                                                                            <Button
+                                                                                Content="Получить SMART"
+                                                                                Command="{Binding CheckSmartCommand}"/>
+
+                                                                            <ItemsControl ItemsSource="{Binding SmartDatas}">
+                                                                                <ItemsControl.ItemTemplate>
+                                                                                    <DataTemplate x:DataType="ssh:SmartData">
+
+                                                                                        <StackPanel Spacing="4">
+
+                                                                                            <cc:CustomTextBlockPair
+                                                                                                FirstText="Время работы (ч):"
+                                                                                                SecondText="{Binding PowerOnHours}"/>
+
+                                                                                            <cc:CustomTextBlockPair
+                                                                                                FirstText="Количество включений:"
+                                                                                                SecondText="{Binding PowerCycleCount}"/>
+
+                                                                                            <cc:CustomTextBlockPair
+                                                                                                FirstText="Циклы износа памяти:"
+                                                                                                SecondText="{Binding WearLevelingCount}"/>
+
+                                                                                            <cc:CustomTextBlockPair
+                                                                                                FirstText="Всего записано (ТБ):"
+                                                                                                SecondText="{Binding TotalWrittenTb, StringFormat={}{0:F2}}"/>
+
+                                                                                        </StackPanel>
+
+                                                                                    </DataTemplate>
+                                                                                </ItemsControl.ItemTemplate>
+                                                                            </ItemsControl>
+
+                                                                        </StackPanel>
+
+                                                                    </DataTemplate>
+                                                                </ItemsControl.ItemTemplate>
+                                                            </ItemsControl>
+
+                                                        </Expander>
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    
+                                </StackPanel>
+                            </Border>
+                            
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

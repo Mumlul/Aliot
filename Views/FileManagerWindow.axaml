@@ -1,0 +1,39 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:Aliot.ViewModels"
+        xmlns:m="using:Aliot.Models"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Aliot.Views.FileManagerWindow"
+        Title="FileManagerWindow"
+        x:DataType="vm:FileManagerViewModel">
+    <DockPanel>
+        
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+            <Button Content="Вверх" Command="{Binding UpCommand}"/>
+            <Button Content="Обновить" Command="{Binding RefreshCommand}"/>
+            <TextBox Text="{Binding PathInput}" Width="500"/>
+            <Button Content="Go to" Command="{Binding GoCommand}"/>
+        </StackPanel>
+        
+        <Grid ColumnDefinitions="*,*">
+            <ListBox Grid.Column="0"
+                     ItemsSource="{Binding Items}"
+                     SelectedItem="{Binding SelectedItem}"
+                     DoubleTapped="OnItemDoubleTapped">
+                
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="m:RemoteFileItem">
+                        <TextBlock Text="{Binding DisplayName}"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            
+            <TextBox Grid.Column="1"
+                     Text="{Binding FileContent}"
+                     IsReadOnly="True"
+                     AcceptsReturn="True"/>
+        </Grid>
+    </DockPanel>
+</Window>
