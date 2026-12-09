@@ -1,0 +1,90 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:customControls="clr-namespace:Aliot.CustomControls"
+             xmlns:vm="clr-namespace:Aliot.ViewModels.Pages"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Aliot.Views.Pages.SwitchPageView"
+             x:DataType="vm:SwitchViewModel">
+    <ScrollViewer>
+        <StackPanel>
+            <Border CornerRadius="10" 
+                    Background="Gray">
+                <TextBlock Text="Важно !" 
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           >
+                    <ToolTip.Tip>
+                        <TextBlock Text="Для того что бы проверить прошивку коммутатора ему надо раздать Ip через программу Dhcp"/>
+                    </ToolTip.Tip>
+                </TextBlock>
+            </Border>
+            
+            <ItemsControl
+                ItemsSource="{Binding CompoundViewModels}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Rows="1"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                
+                
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:CompoundViewModel">
+                            <StackPanel Spacing="12" >
+                                
+                                <Border
+                                    Background="#252525"
+                                    CornerRadius="5"
+                                    Padding="16,12">
+
+                                    <StackPanel Spacing="6">
+
+                                        <TextBlock
+                                            Text="{Binding TypeDescription}"
+                                            FontSize="20"
+                                            FontWeight="Bold"/>
+
+                                        <customControls:CustomTextBlockPair
+                                            FirstText="Номер состава:"
+                                            SecondText="{Binding TrainNumber}"/>
+
+                                    </StackPanel>
+                                </Border>
+                                
+                                <ItemsControl ItemsSource="{Binding Switches}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <UniformGrid Rows="1"/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    
+                                    <!--  у коммутатора будем показывать версию прошивки и проведем проверку проводимости-->
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:DeviceViewModel">
+                                            <Border BorderBrush="Gray"
+                                                    BorderThickness="1"
+                                                    CornerRadius="5"
+                                                    Margin="5">
+                                                <StackPanel Margin="10" Spacing="8">
+                                                    <customControls:CustomTextBlockPair
+                                                        FirstText="Ip адрес:"
+                                                        SecondText="{Binding Device.Ip}"/>
+                                                    
+                                                    <customControls:CustomTextBlockPair
+                                                        FirstText="Тип коммутатора:"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

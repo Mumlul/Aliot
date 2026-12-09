@@ -16,6 +16,7 @@ public interface ICompoundStore : IReactiveObject
     ObservableCollection<TsnEntry> Tsns { get; }
     ObservableCollection<MonitorEntry> Monitors { get; }
     public ObservableCollection<KpuEntry> Kpus { get; } 
+    public ObservableCollection<SwitchEntry> Switches { get; }
     CompoundEntry? SelectedCompound { get; set; }
     void SetCompounds(IReadOnlyList<CompoundEntry> compounds);
     void RefreshDevicePages();
@@ -29,6 +30,7 @@ public sealed class CompoundStore : ReactiveObject, ICompoundStore
     public ObservableCollection<TsnEntry> Tsns { get; } = [];
     public ObservableCollection<MonitorEntry> Monitors { get; } = [];
     public ObservableCollection<KpuEntry> Kpus { get; } = [];
+    public ObservableCollection<SwitchEntry> Switches { get; } = [];
 
     [Reactive]
     public CompoundEntry? SelectedCompound { get; set; }

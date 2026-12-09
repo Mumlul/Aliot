@@ -84,6 +84,7 @@ public sealed class CompoundEntry : ReactiveObject
     public ObservableCollection<TsnEntry> Tsns { get; } = [];
     public ObservableCollection<MonitorEntry> Monitors { get; } = [];
     public ObservableCollection<KpuEntry> Kpus { get; } = [];
+    public ObservableCollection<SwitchEntry> Switches { get; } = [];
     
     public bool IsRecordingOnServer =>
         VideoRecordingType == CompoundVideo.Server;

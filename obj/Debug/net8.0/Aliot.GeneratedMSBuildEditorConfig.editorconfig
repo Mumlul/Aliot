@@ -18,35 +18,41 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property.EntryPointFilePath = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = Aliot
-build_property.ProjectDir = C:\Users\НПО САУТ1\Desktop\AlexProjects\Aliot\Aliot\
+build_property.ProjectDir = C:\Users\mumlul\Documents\работа\Aliot\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.EffectiveAnalysisLevelStyle = 8.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/Users/НПО САУТ1/Desktop/AlexProjects/Aliot/Aliot/App.axaml]
+[C:/Users/mumlul/Documents/работа/Aliot/App.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/НПО САУТ1/Desktop/AlexProjects/Aliot/Aliot/Views/ConnectionSetupView.axaml]
+[C:/Users/mumlul/Documents/работа/Aliot/Views/ConnectionSetupView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/НПО САУТ1/Desktop/AlexProjects/Aliot/Aliot/Views/FileManagerWindow.axaml]
+[C:/Users/mumlul/Documents/работа/Aliot/Views/FileManagerWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/НПО САУТ1/Desktop/AlexProjects/Aliot/Aliot/Views/MainWindow.axaml]
+[C:/Users/mumlul/Documents/работа/Aliot/Views/MainWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/НПО САУТ1/Desktop/AlexProjects/Aliot/Aliot/Views/Pages/KpuPageView.axaml]
+[C:/Users/mumlul/Documents/работа/Aliot/Views/Pages/CameraPageView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/НПО САУТ1/Desktop/AlexProjects/Aliot/Aliot/Views/Pages/MonitorPageView.axaml]
+[C:/Users/mumlul/Documents/работа/Aliot/Views/Pages/KpuPageView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/НПО САУТ1/Desktop/AlexProjects/Aliot/Aliot/Views/Pages/ServerPageView.axaml]
+[C:/Users/mumlul/Documents/работа/Aliot/Views/Pages/MonitorPageView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/НПО САУТ1/Desktop/AlexProjects/Aliot/Aliot/Views/Pages/TsnPageView.axaml]
+[C:/Users/mumlul/Documents/работа/Aliot/Views/Pages/ServerPageView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[C:/Users/НПО САУТ1/Desktop/AlexProjects/Aliot/Aliot/Views/Pages/VideoRecordingPageView.axaml]
+[C:/Users/mumlul/Documents/работа/Aliot/Views/Pages/SwitchPageView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[C:/Users/mumlul/Documents/работа/Aliot/Views/Pages/TsnPageView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[C:/Users/mumlul/Documents/работа/Aliot/Views/Pages/VideoRecordingPageView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml

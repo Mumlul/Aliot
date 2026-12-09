@@ -16,6 +16,7 @@ public sealed class DeviceViewModel : ViewModelBase
     public ServerEntry? Server => Device as ServerEntry;
     public TsnEntry? Tsn => Device as TsnEntry;
     public KpuEntry? Kpu => Device as KpuEntry;
+    public SwitchEntry? Switch => Device as SwitchEntry;
 
     public ObservableCollection<DiskViewModel> DiskViewModels { get; } = [];
 

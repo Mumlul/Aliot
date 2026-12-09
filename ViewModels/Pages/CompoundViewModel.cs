@@ -26,6 +26,7 @@ public sealed class CompoundViewModel : ViewModelBase
     public ObservableCollection<DeviceViewModel> Servers { get; } = [];
     public ObservableCollection<DeviceViewModel> Tsns { get; } = [];
     public ObservableCollection<DeviceViewModel> Kpus { get; } = [];
+    public ObservableCollection<DeviceViewModel> Switches { get; } = [];
 
     public CompoundViewModel(
         CompoundEntry compound,

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using Aliot.Services.Devices;
 using Aliot.Helpers;
@@ -169,11 +170,35 @@ public sealed class KpuEntry : DeviceEntryBase
 
 #endregion
 
-#region Switch
+#region Camera
 
 public sealed class CameraEntry : DeviceEntryBase
 {
     public override DeviceType Type => DeviceType.Camera;
+}
+
+#endregion
+
+#region  Switch
+
+public sealed class SwitchEntry : DeviceEntryBase
+{
+    public override DeviceType Type => DeviceType.Switch;
+    public ObservableCollection<PortEntry> Ports { get; } = []; 
+    
+    [Reactive] public SwitchType SwitchVersion { get; set; }
+    
+    [Reactive] public string SwitchVersionName => SwitchVersion.ToString();
+}
+
+public sealed record PortEntry(string Name, int Speed);
+
+public enum SwitchType
+{
+    [Description("Коммутатор 5")]
+    Type5,
+    [Description("Коммутатор 6")]
+    Type6
 }
 
 #endregion

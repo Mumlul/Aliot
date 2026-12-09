@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="Views/Pages/ServerPageView.axaml" value="Aliot.csproj" />
+        <entry key="Views/Pages/SwitchPageView.axaml" value="Aliot.csproj" />
+      </map>
+    </option>
+  </component>
+</project>
